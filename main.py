@@ -73,7 +73,7 @@ class AnalyzeIn(BaseModel):
     facets: list[FacetIn] = Field(min_length=1, max_length=50)
 
     model_config = {"json_schema_extra": {"example": {
-        "latitude": 14.658529, "longitude": 100.400018, "timezone": 7,
+        "latitude": 14.5888243, "longitude": 100.451768, "timezone": 7,
         "facets": [{"name": "SE", "azimuth": 135, "tilt": 20, "area_m2": 15},
                    {"name": "SW", "azimuth": 225, "tilt": 20, "area_m2": 15},
                    {"name": "NW", "azimuth": 315, "tilt": 20, "area_m2": 15}]}}}
