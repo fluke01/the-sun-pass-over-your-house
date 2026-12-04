@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="วาดรูปทรงหลังคา ใส่พิกัด แล้วดูเส้นทางดวงอาทิตย์และแดดที่ตกบนหลังคาแต่ละด้านตลอดทั้งปี">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%98%80%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<title>เส้นทางดวงอาทิตย์เหนือบ้านคุณ</title>
+<style>
+:root{--bg:#eef3f8;--card:#fff;--ink:#14213d;--mute:#5d6b82;--line:#d5dde8;--sky:#f6f9fd;--sun:#f4a100;--dec:#2f6fd0;--mar:#1f9d78;--jun:#d8452b;--roof:#14213d;--lit:244,161,0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1420;--card:#152033;--ink:#e8eefb;--mute:#93a3bd;--line:#26354f;--sky:#101a2b;--sun:#ffc233;--dec:#6aa4ff;--mar:#4fd1a5;--jun:#ff7a5c;--roof:#e8eefb;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1420;--card:#152033;--ink:#e8eefb;--mute:#93a3bd;--line:#26354f;--sky:#101a2b;--sun:#ffc233;--dec:#6aa4ff;--mar:#4fd1a5;--jun:#ff7a5c;--roof:#e8eefb;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai","Sarabun","Leelawadee UI",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:1150px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 16px;font-size:.92rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.stack{display:grid;gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font-size:1rem;margin:0 0 8px}
+svg{width:100%;height:auto;display:block}
+#ed{touch-action:none;cursor:crosshair;border-radius:10px;background:var(--sky)}
+.ctl{display:grid;gap:10px}
+label{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mute)}
+label b{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;accent-color:var(--sun)}
+input[type=number]{font:inherit;width:100%;border:1px solid var(--line);background:var(--sky);color:var(--ink);border-radius:8px;padding:6px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.fl{font-size:.78rem;color:var(--mute);display:block;margin-bottom:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--sky);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:var(--sun)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+button.on{background:var(--sun);color:#14213d;border-color:var(--sun);font-weight:600}
+button.danger{color:var(--jun)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.st{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sky)}
+.st small{display:block;color:var(--mute);font-size:.78rem}.st span{font-size:1rem;font-weight:600}
+.msg{margin:6px 0 0;font-size:.86rem;color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:12px;font-size:.8rem;color:var(--mute);margin-top:6px}
+.leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px;border-radius:2px}
+#list{display:grid;gap:6px}
+.bar{display:flex;align-items:center;gap:8px;font-size:.8rem;color:var(--mute);margin-top:8px}
+.rk{display:grid;gap:8px;margin-top:10px}.rk .r{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sky)}.rk .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sun);color:#14213d;display:grid;place-items:center;font-size:.85rem;font-weight:700}.rk .c{flex:1;min-width:0}.rk .t{font-size:.92rem;font-weight:600}.rk .t em{font-style:normal;font-size:.8rem;margin-left:6px}.rk .b{height:8px;background:var(--line);border-radius:4px;margin:5px 0}.rk .b i{display:block;height:100%;border-radius:4px;background:var(--sun)}.rk small{color:var(--mute);font-size:.8rem}.sumt{margin:0;font-size:.95rem}.sumt b{font-weight:700}
+.bar i{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,rgb(27,27,58),rgb(123,45,142) 35%,rgb(232,89,12) 60%,rgb(255,183,3) 85%,rgb(255,243,176))}
+#list button{text-align:left;border-radius:10px;width:100%}
+</style>
+</head>
+<body>
+<main>
+<h1>ดวงอาทิตย์เดินผ่านบ้านคุณอย่างไรตลอดปี</h1>
+<p class="sub">วาดรูปร่างหลังคา กำหนดทิศและความชันแต่ละด้าน ใส่พิกัด แล้วดูเส้นทางดวงอาทิตย์ ทิศเหนืออยู่ด้านบนของทุกภาพ</p>
+<div class="grid">
+ <div class="stack">
+  <section class="card">
+    <h2>ผังหลังคา มองจากด้านบน</h2>
+    <div class="row" style="margin-bottom:8px" id="presets"></div>
+    <svg id="ed" viewBox="0 0 520 400" role="img" aria-label="ผังหลังคาที่วาดเอง"></svg>
+    <p class="msg" id="edMsg"></p>
+    <div class="row" style="margin-top:8px"><button id="bDraw">วาดหลังคาด้านใหม่</button><button id="bClose" hidden>จบรูปทรง</button><button id="bCancel" hidden>ยกเลิก</button></div>
+  </section>
+  <section class="card">
+    <h2>มุมมองจากเหนือหลังคา</h2>
+    <svg id="sky" viewBox="0 0 520 520" role="img" aria-label="เส้นทางดวงอาทิตย์เหนือหลังคาบ้าน"></svg>
+    <div class="bar"><span>0% ไม่ได้แสง</span><i></i><span>100% แสงตั้งฉาก</span></div>
+    <div class="leg"><span><i style="background:var(--dec)"></i>21 ธ.ค.</span><span><i style="background:var(--mar)"></i>21 มี.ค.</span><span><i style="background:var(--jun)"></i>21 มิ.ย.</span><span><i style="background:var(--sun);height:5px"></i>วันที่เลือก</span><span>กลางภาพ = เหนือศีรษะ, วงนอกสุด = ขอบฟ้า</span></div>
+  </section>
+ </div>
+ <div class="stack">
+  <section class="card ctl">
+    <h2>พิกัดของบ้าน</h2>
+    <div class="three">
+      <div><span class="fl">ละติจูด</span><input id="lat" type="number" step="any" min="-66" max="66"></div>
+      <div><span class="fl">ลองจิจูด</span><input id="lon" type="number" step="any" min="-180" max="180"></div>
+      <div><span class="fl">เขตเวลา (UTC+)</span><input id="tz" type="number" step="0.5" min="-12" max="14"></div>
+    </div>
+    <div class="row"><button id="bGeo">ใช้ตำแหน่งปัจจุบัน</button></div>
+    <p class="msg" id="locMsg">รองรับละติจูด -66° ถึง 66° ใส่เขตเวลาเองถ้าพิกัดอยู่นอกประเทศไทย</p>
+  </section>
+  <section class="card ctl">
+    <h2>หลังคาแต่ละด้าน</h2>
+    <div id="list"></div>
+    <div id="fp" class="ctl">
+      <div><label for="fAz">ทิศที่ลาดหันไป <b id="fAzL"></b></label><div class="two" style="grid-template-columns:1fr 80px"><input id="fAz" type="range" min="0" max="359"><input id="fAzN" type="number" min="0" max="359"></div></div>
+      <div><label for="fPt">ความชัน <b id="fPtL"></b></label><div class="two" style="grid-template-columns:1fr 80px"><input id="fPt" type="range" min="0" max="60"><input id="fPtN" type="number" min="0" max="60"></div></div>
+      <div class="row"><button id="bDel" class="danger">ลบด้านนี้</button></div>
+    </div>
+    <div class="two" style="grid-template-columns:1fr auto;align-items:end"><div><span class="fl">หมุนบ้านทั้งหลัง (องศาตามเข็มนาฬิกา)</span><input id="rot" type="number" value="45" step="5"></div><button id="bRot">หมุน</button></div>
+  </section>
+  <section class="card ctl">
+    <h2>เลือกวันและเวลา</h2>
+    <div><label for="day">วันที่ <b id="dayL"></b></label><input id="day" type="range" min="1" max="365" value="355"></div>
+    <div class="row" id="dpre"></div>
+    <div><label for="tm">เวลา <b id="tmL"></b></label><input id="tm" type="range" min="0" max="1439" step="5" value="540"></div>
+    <div class="row"><button id="play">เล่นภาพเคลื่อนไหว</button></div>
+    <div class="stats" id="stats"></div>
+    <p class="msg" id="msg"></p>
+  </section>
+  <section class="card"><h2>แดดตกกระทบหลังคาด้านที่เลือก (ภาพตัดข้าง)</h2><svg id="xs" viewBox="0 0 520 225" role="img" aria-label="ภาพตัดข้างแสดงมุมที่แดดตกกระทบหลังคา"></svg><p class="msg">แสงตั้งฉากกับหลังคามากเท่าไรยิ่งได้พลังงานมาก เส้นประคือแนวตั้งฉากของหลังคา เลือกด้านจากรายการ "หลังคาแต่ละด้าน"</p></section>
+  <section class="card"><h2>มุมเงยของดวงอาทิตย์ตลอดวัน</h2><svg id="elev" viewBox="0 0 520 230" role="img" aria-label="กราฟมุมเงยตามเวลา"></svg></section>
+ </div>
+</div>
+<section class="card" style="margin-top:16px"><h2>สรุปแดดทั้งปีของหลังคาแต่ละด้าน</h2><div id="sumBody"></div></section>
+</main>
+<script>
+const R=Math.PI/180,CX=260,CY=260,RAD=222,$=id=>document.getElementById(id);
+const S={lat:14.658529,lon:100.400018,tz:7,doy:355,tm:540,facets:[],sel:0,draw:null,smp:[],stat:{},best:{v:1,az:180,t:15}};
+const F=(pts,az,pitch)=>({pts,az,pitch});
+function rotate(fs,d){const c=Math.cos(d*R),s=Math.sin(d*R);return fs.map(f=>({pts:f.pts.map(([x,y])=>[+(x*c+y*s).toFixed(2),+(-x*s+y*c).toFixed(2)]),az:(f.az+d+360)%360,pitch:f.pitch}))}
+const hip=()=>[F([[-4,-4],[4,-4],[0,0]],180,20),F([[4,-4],[4,4],[0,0]],90,20),F([[4,4],[-4,4],[0,0]],0,20),F([[-4,4],[-4,-4],[0,0]],270,20)];
+const PRE=[['ปั้นหยา 4 ด้าน',()=>hip()],['ปั้นหยา หมุน 45°',()=>rotate(hip(),45)],
+['จั่ว สันตะวันออก–ตก',()=>[F([[-5,0],[5,0],[5,3.5],[-5,3.5]],0,20),F([[-5,-3.5],[5,-3.5],[5,0],[-5,0]],180,20)]],
+['จั่ว สันเหนือ–ใต้',()=>[F([[0,-5],[0,5],[3.5,5],[3.5,-5]],90,20),F([[-3.5,-5],[0,-5],[0,5],[-3.5,5]],270,20)]],
+['เพิงหมาแหงน หันใต้',()=>[F([[-5,-3.5],[5,-3.5],[5,3.5],[-5,3.5]],180,10)]],
+['ดาดฟ้า',()=>[F([[-5,-3.5],[5,-3.5],[5,3.5],[-5,3.5]],0,0)]]];
+function sunPos(doy,min){
+  const g=2*Math.PI/365*(doy-1+(min/60-12)/24);
+  const eqt=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const d=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const tst=((min+eqt+4*S.lon-60*S.tz)%1440+1440)%1440,ha=(tst/4-180)*R,la=S.lat*R;
+  const cz=Math.sin(la)*Math.sin(d)+Math.cos(la)*Math.cos(d)*Math.cos(ha);
+  const el=90-Math.acos(Math.max(-1,Math.min(1,cz)))/R;
+  const az=(Math.atan2(Math.sin(ha),Math.cos(ha)*Math.sin(la)-Math.tan(d)*Math.cos(la))/R+180+360)%360;
+  return {el,az};
+}
+const P=(az,el)=>{const r=RAD*(90-el)/90,a=az*R;return [CX+r*Math.sin(a),CY-r*Math.cos(a)]};
+const doyOf=(m,d)=>Math.round((Date.UTC(2026,m,d)-Date.UTC(2026,0,0))/864e5);
+const fmtD=d=>new Date(2026,0,d).toLocaleDateString('th-TH',{day:'numeric',month:'long'});
+const fmtT=m=>m==null?'-':String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+const MONTHS=[...Array(12).keys()].map(m=>doyOf(m,21)),KEY=[[355,'--dec'],[80,'--mar'],[172,'--jun']];
+function curve(doy){let s='',on=false;for(let m=0;m<=1440;m+=10){const p=sunPos(doy,m);if(p.el>0){const [x,y]=P(p.az,p.el);s+=(on?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);on=true}else on=false}return s}
+const cosI=(el,az,tilt,fa)=>{const z=(90-el)*R,t=tilt*R;return Math.cos(z)*Math.cos(t)+Math.sin(z)*Math.sin(t)*Math.cos((az-fa)*R)};
+function annual(az,tilt){const t=tilt*R,ct=Math.cos(t),stt=Math.sin(t),a=az*R;let s=0;for(const [cz,sz,sa,dni,dhi] of S.smp){const ci=cz*ct+sz*stt*Math.cos(sa-a);s+=(ci>0?dni*ci:0)+dhi*(1+ct)/2+(dni*cz+dhi)*0.2*(1-ct)/2}return s}
+function build(){
+  S.stat={};[...MONTHS,355,80,172].forEach(d=>S.stat[d]=curve(d));
+  S.smp=[];for(let d=3;d<366;d+=6)for(let m=0;m<1440;m+=15){const p=sunPos(d,m);if(p.el>0){const cz=Math.sin(p.el*R),am=1/(cz+0.50572*Math.pow(96.07995-(90-p.el),-1.6364)),dni=1353*Math.pow(0.7,Math.pow(am,0.678));S.smp.push([cz,Math.sqrt(1-cz*cz),p.az*R,dni,0.1*dni*cz])}}
+  let b={v:0,az:0,t:0};for(let a=0;a<360;a+=15)for(let t=0;t<=40;t+=5){const v=annual(a,t);if(v>b.v)b={v,az:a,t}}
+  for(let t=0;t<=40;t++){const v=annual(b.az,t);if(v>b.v)b={v,az:b.az,t}}
+  S.best=b;
+}
+function riseSet(doy){let r=null,s=null,n=0,pk={el:-90,az:0},prev=sunPos(doy,0).el;for(let m=1;m<1440;m++){const p=sunPos(doy,m);if(prev<=-0.833&&p.el>-0.833&&r===null)r=m;if(prev>-0.833&&p.el<=-0.833)s=m;if(p.el>-0.833)n++;if(p.el>pk.el)pk=p;prev=p.el}return {r,s,n,pk}}
+const poly=f=>f.pts.map(p=>p.join(',')).join(' ');
+const cen=f=>[f.pts.reduce((a,p)=>a+p[0],0)/f.pts.length,f.pts.reduce((a,p)=>a+p[1],0)/f.pts.length];
+const ST=[[0,[27,27,58]],[.35,[123,45,142]],[.6,[232,89,12]],[.85,[255,183,3]],[1,[255,243,176]]];
+const heat=c=>{c=Math.max(0,Math.min(1,c));for(let i=1;i<ST.length;i++){if(c<=ST[i][0]){const [a,A]=ST[i-1],[b,B]=ST[i],k=(c-a)/(b-a);return `rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*k)).join(',')})`}}return 'rgb(255,243,176)'};
+const lightOf=(f,s)=>s.el>0?Math.max(0,cosI(s.el,s.az,f.pitch,f.az)):0;
+const litFill=(f,s)=>heat(lightOf(f,s));
+function drawEd(){
+  const px=x=>260+30*x,py=y=>200-30*y,s=sunPos(S.doy,S.tm);let h='';
+  for(let i=-8;i<=8;i++)h+=`<line x1="${px(i)}" x2="${px(i)}" y1="0" y2="400" stroke="var(--line)" stroke-width="${i==0?1.4:.6}"/>`;
+  for(let j=-6;j<=6;j++)h+=`<line y1="${py(j)}" y2="${py(j)}" x1="0" x2="520" stroke="var(--line)" stroke-width="${j==0?1.4:.6}"/>`;
+  h+=`<text x="266" y="16" font-size="12" font-weight="600" fill="var(--ink)">เหนือ</text><text x="8" y="394" font-size="10" fill="var(--mute)">1 ช่อง = 1 เมตร</text>`;
+  S.facets.forEach((f,i)=>{const on=i===S.sel,pts=f.pts.map(([x,y])=>px(x)+','+py(y)).join(' '),[cx,cy]=cen(f),X=px(cx),Y=py(cy);
+    h+=`<polygon data-f="${i}" points="${pts}" fill="${litFill(f,s)}" stroke="${on?'#00b4d8':'var(--roof)'}" stroke-width="${on?4:1.4}" stroke-linejoin="round" style="cursor:pointer"/>`;
+    if(f.pitch>0){const a=f.az*R,dx=Math.sin(a)*22,dy=-Math.cos(a)*22;h+=`<line x1="${X-dx/2}" y1="${Y-dy/2}" x2="${X+dx/2}" y2="${Y+dy/2}" stroke="#000" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" pointer-events="none"/><line x1="${X-dx/2}" y1="${Y-dy/2}" x2="${X+dx/2}" y2="${Y+dy/2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><circle cx="${X+dx/2}" cy="${Y+dy/2}" r="4.5" fill="#fff" stroke="#000" stroke-opacity=".55" pointer-events="none"/>`}
+    h+=`<text x="${X}" y="${Y+(f.pitch>0?28:4)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3.5" stroke-linejoin="round" pointer-events="none">${i+1}: ${f.pitch}° · ${f.az}°</text>`});
+  const sf=S.facets[S.sel];if(sf&&!S.draw)sf.pts.forEach(([x,y],k)=>h+=`<circle data-v="${k}" cx="${px(x)}" cy="${py(y)}" r="7" fill="var(--card)" stroke="#00b4d8" stroke-width="3" style="cursor:grab"/>`);
+  if(S.draw){const d=S.draw,pp=d.map(([x,y])=>px(x)+','+py(y)).join(' ');h+=`<polyline points="${pp}" fill="none" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="5 4"/>`;d.forEach(([x,y],k)=>h+=`<circle cx="${px(x)}" cy="${py(y)}" r="${k?4:7}" fill="var(--sun)"/>`)}
+  $('ed').innerHTML=h;
+  $('edMsg').textContent=S.draw?(S.draw.length<3?'คลิกที่ผังเพื่อวางมุมของหลังคา อย่างน้อย 3 มุม':'คลิกจุดแรกอีกครั้ง หรือกด "จบรูปทรง" เพื่อปิดรูป'):'คลิกหลังคาเพื่อเลือก ลากจุดวงกลมเพื่อปรับมุม ลูกศรชี้ทิศที่น้ำไหลลง';
+}
+function drawSky(){
+  const s=sunPos(S.doy,S.tm);let h=`<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="var(--sky)" stroke="var(--line)"/>`;
+  [30,60].forEach(e=>{const r=RAD*(90-e)/90;h+=`<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${CX+4}" y="${CY-r-3}" font-size="10" fill="var(--mute)">${e}°</text>`});
+  h+=`<line x1="${CX}" y1="${CY-RAD}" x2="${CX}" y2="${CY+RAD}" stroke="var(--line)"/><line x1="${CX-RAD}" y1="${CY}" x2="${CX+RAD}" y2="${CY}" stroke="var(--line)"/>`;
+  [['เหนือ',CX,22],['ใต้',CX,508],['ตะวันออก',480,CY+4],['ตะวันตก',40,CY+4]].forEach(([t,x,y])=>h+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t}</text>`);
+  MONTHS.forEach(d=>h+=`<path d="${S.stat[d]}" fill="none" stroke="var(--mute)" stroke-opacity=".28"/>`);
+  KEY.forEach(([d,v])=>h+=`<path d="${S.stat[d]}" fill="none" stroke="var(${v})" stroke-width="2" stroke-opacity=".85"/>`);
+  h+=`<path d="${curve(S.doy)}" fill="none" stroke="var(--sun)" stroke-width="4.5" stroke-linecap="round"/>`;
+  for(let hr=5;hr<=19;hr++){const p=sunPos(S.doy,hr*60);if(p.el>0){const [x,y]=P(p.az,p.el);h+=`<circle cx="${x}" cy="${y}" r="3" fill="var(--card)" stroke="var(--sun)" stroke-width="2"/><text x="${x}" y="${y-8}" text-anchor="middle" font-size="10" fill="var(--ink)">${hr}</text>`}}
+  const all=S.facets.flatMap(f=>f.pts);if(all.length){const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),bx=(Math.min(...xs)+Math.max(...xs))/2,by=(Math.min(...ys)+Math.max(...ys))/2,mr=Math.max(1,...all.map(p=>Math.hypot(p[0]-bx,p[1]-by))),k=Math.min(30,100/mr);
+    const T=([x,y])=>[CX+(x-bx)*k,CY-(y-by)*k];S.facets.forEach((f,i)=>h+=`<polygon points="${f.pts.map(p=>T(p).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${litFill(f,s)}" stroke="${i===S.sel?'#00b4d8':'var(--roof)'}" stroke-width="${i===S.sel?3.5:1.6}" stroke-linejoin="round"/>`);S.facets.forEach(f=>{const [x,y]=T(cen(f));h+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round">${s.el>0?Math.round(lightOf(f,s)*100)+'%':'–'}</text>`})}
+  if(s.el>0){const [x,y]=P(s.az,s.el);h+=`<line x1="${x}" y1="${y}" x2="${CX}" y2="${CY}" stroke="var(--sun)" stroke-width="1.5" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="17" fill="var(--sun)" fill-opacity=".25"/><circle cx="${x}" cy="${y}" r="9" fill="var(--sun)" stroke="var(--card)" stroke-width="2"/>`}
+  $('sky').innerHTML=h;
+}
+let sumKey='';
+function drawSum(){
+  const key=JSON.stringify([S.facets,S.lat,S.lon,S.tz]);if(key===sumKey)return;sumKey=key;
+  const el=$('sumBody');
+  if(!S.facets.length){el.innerHTML='<p class="msg">ยังไม่มีหลังคา เลือกรูปทรงสำเร็จรูปหรือวาดหลังคาก่อน</p>';return}
+  const K=365/61*0.25/1000,nf=v=>Math.round(v).toLocaleString('th-TH');
+  const rows=S.facets.map((f,i)=>{let a=0;for(let k=0;k<f.pts.length;k++){const [x1,y1]=f.pts[k],[x2,y2]=f.pts[(k+1)%f.pts.length];a+=x1*y2-x2*y1}const raw=annual(f.az,f.pitch);return {i,f,area:Math.abs(a)/2/Math.cos(f.pitch*R),kwh:raw*K,rel:raw/S.best.v*100}}).sort((a,b)=>b.kwh-a.kwh);
+  const tot=rows.reduce((a,r)=>a+r.kwh*r.area,0)||1,top=rows[0],low=rows[rows.length-1];
+  const nm=r=>`<b>ด้าน ${r.i+1}</b> (หัน ${r.f.az}° ลาด ${r.f.pitch}°)`;
+  const tag=r=>r>=95?['เหมาะติดแผงมาก','--mar']:r>=85?['ใช้ได้','--sun']:['ไม่แนะนำ','--jun'];
+  const good=rows.filter(r=>r.rel>=95),bad=rows.filter(r=>r.rel<85);
+  let t=`ที่พิกัด ${S.lat.toFixed(4)}, ${S.lon.toFixed(4)} `+(rows.length>1?`ด้านที่ได้แดดมากที่สุดทั้งปีคือ ${nm(top)} ได้ ${top.rel.toFixed(0)}% ของค่าสูงสุดที่เป็นไปได้ ส่วนด้านที่ได้น้อยที่สุดคือ ${nm(low)} ได้ ${low.rel.toFixed(0)}% ต่างกัน ${(top.rel-low.rel).toFixed(0)} จุด`:`หลังคามีด้านเดียวคือ ${nm(top)} ได้ ${top.rel.toFixed(0)}% ของค่าสูงสุดที่เป็นไปได้`);
+  t+=`. ทิศและมุมที่ดีที่สุดที่พิกัดนี้คือหัน ${S.best.az}° เอียง ${S.best.t}°. `;
+  t+=good.length?`ควรติดแผงที่ ${good.map(r=>'ด้าน '+(r.i+1)).join(', ')}`:`ไม่มีด้านที่ได้ถึง 95% ด้านที่ดีที่สุดคือด้าน ${top.i+1}`;
+  if(bad.length)t+=` และควรเลี่ยง ${bad.map(r=>'ด้าน '+(r.i+1)).join(', ')}`;
+  el.innerHTML=`<p class="sumt">${t}</p><div class="rk">`+rows.map((r,k)=>{const [g,c]=tag(r.rel);return `<div class="r"><span class="n">${k+1}</span><div class="c"><div class="t">ด้าน ${r.i+1} · หัน ${r.f.az}° ลาด ${r.f.pitch}°<em style="color:var(${c})">${g}</em></div><div class="b"><i style="width:${Math.min(100,r.rel).toFixed(0)}%"></i></div><small>${nf(r.kwh)} kWh/ตร.ม./ปี · ${r.rel.toFixed(0)}% ของค่าสูงสุด · พื้นที่หลังคา ${r.area.toFixed(1)} ตร.ม. · ให้พลังงาน ${(r.kwh*r.area/tot*100).toFixed(0)}% ของทั้งหลัง</small></div></div>`}).join('')+`</div><p class="msg">เรียงจากได้แดดต่อตารางเมตรมากไปน้อย ค่าเป็นพลังงานแสงที่ตกบนพื้นผิวหลังคาจากโมเดลท้องฟ้าโปร่ง ไม่รวมเมฆและเงาบัง ใช้เปรียบเทียบแต่ละด้านได้ดีกว่าใช้เป็นค่าจริง</p>`;
+}
+function drawXs(){
+  const f=S.facets[S.sel],s=sunPos(S.doy,S.tm);if(!f){$('xs').innerHTML='';return}
+  const p=f.pitch*R,X0=260,Y0=140,dx=110*Math.cos(p),dy=110*Math.sin(p),hx=X0-dx,hy=Y0-dy,lx=X0+dx,ly=Y0+dy,c=lightOf(f,s);
+  let h=`<line x1="20" x2="500" y1="200" y2="200" stroke="var(--mute)"/><polygon points="${hx},${hy} ${lx},${ly} ${lx},200 ${hx},200" fill="var(--line)" stroke="var(--roof)" stroke-width="2" stroke-linejoin="round"/><line x1="${hx}" y1="${hy}" x2="${lx}" y2="${ly}" stroke="${s.el>0?heat(c):'var(--roof)'}" stroke-width="8" stroke-linecap="round"/>`;
+  const nx=Math.sin(p),ny=-Math.cos(p);
+  h+=`<line x1="${X0}" y1="${Y0}" x2="${X0+nx*60}" y2="${Y0+ny*60}" stroke="var(--mute)" stroke-width="1.6" stroke-dasharray="4 3"/><text x="${X0+nx*60+6}" y="${Y0+ny*60-2}" font-size="10" fill="var(--mute)">ตั้งฉากหลังคา</text>`;
+  h+=`<text x="20" y="216" font-size="11" fill="var(--mute)">ขวามือของภาพ = ทิศ ${f.az}° (ทางที่ลาดหันไป) · ลาด ${f.pitch}°</text><text x="500" y="18" text-anchor="end" font-size="12" font-weight="600" fill="var(--ink)">ด้าน ${S.sel+1}</text>`;
+  if(s.el>0){
+    const e=s.el*R,d=(s.az-f.az)*R,ux=Math.cos(e)*Math.cos(d),uy=Math.sin(e),n=Math.hypot(ux,uy),vx=ux/n,vy=uy/n,SX=X0+vx*140,SY=Math.max(26,Y0-vy*140),th=Math.acos(Math.max(-1,Math.min(1,cosI(s.el,s.az,f.pitch,f.az))))/R;
+    [-80,-40,0,40,80].forEach(o=>{const tx=X0+o*Math.cos(p),ty=Y0+o*Math.sin(p),sx=tx+vx*100,sy=ty-vy*100,ax=tx+10*vx,ay=ty-10*vy,px=4*vy,py=4*vx;
+      h+=`<g opacity="${c>0?1:.35}" stroke="var(--sun)" fill="var(--sun)"><line x1="${sx}" y1="${sy}" x2="${ax}" y2="${ay}" stroke-width="3" ${c>0?'':'stroke-dasharray="5 4"'}/><polygon points="${tx},${ty} ${ax+px},${ay+py} ${ax-px},${ay-py}" stroke="none"/></g>`});
+    h+=`<circle cx="${SX}" cy="${SY}" r="13" fill="var(--sun)" stroke="var(--card)" stroke-width="2"/>`;
+    h+=`<text x="20" y="20" font-size="13" font-weight="700" fill="var(--ink)">${c>0?`มุมตกกระทบ ${th.toFixed(0)}° → ได้แสง ${Math.round(c*100)}%`:'แดดส่องจากด้านหลัง ไม่ตกบนด้านนี้'}</text>`;
+  }else h+=`<text x="20" y="20" font-size="13" font-weight="700" fill="var(--ink)">ดวงอาทิตย์อยู่ใต้ขอบฟ้า</text>`;
+  $('xs').innerHTML=h;
+}
+function drawElev(){
+  const W=520,H=230,l=36,r=10,t=10,b=26,x=m=>l+(m-300)/840*(W-l-r),y=e=>t+(H-t-b)*(1-e/90);let h='';
+  [0,30,60,90].forEach(e=>h+=`<line x1="${l}" x2="${W-r}" y1="${y(e)}" y2="${y(e)}" stroke="var(--line)"/><text x="${l-6}" y="${y(e)+4}" text-anchor="end" font-size="10" fill="var(--mute)">${e}°</text>`);
+  for(let hr=5;hr<=19;hr+=2)h+=`<text x="${x(hr*60)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--mute)">${hr}:00</text>`;
+  const line=(d,c,w)=>{let s='';for(let m=300;m<=1140;m+=10)s+=(s?'L':'M')+x(m).toFixed(1)+' '+y(Math.max(0,sunPos(d,m).el)).toFixed(1);return `<path d="${s}" fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${w>3?1:.8}"/>`};
+  KEY.forEach(([d,v])=>h+=line(d,`var(${v})`,1.6));h+=line(S.doy,'var(--sun)',4);
+  h+=`<line x1="${x(S.tm)}" x2="${x(S.tm)}" y1="${t}" y2="${H-b}" stroke="var(--ink)" stroke-opacity=".5" stroke-dasharray="3 3"/>`;
+  const e=sunPos(S.doy,S.tm).el;if(e>0&&S.tm>=300&&S.tm<=1140)h+=`<circle cx="${x(S.tm)}" cy="${y(e)}" r="6" fill="var(--sun)" stroke="var(--card)" stroke-width="2"/>`;
+  $('elev').innerHTML=h;
+}
+function drawList(){
+  const s=sunPos(S.doy,S.tm);
+  $('list').innerHTML=S.facets.length?S.facets.map((f,i)=>{const rel=annual(f.az,f.pitch)/S.best.v*100,now=s.el>0?Math.max(0,cosI(s.el,s.az,f.pitch,f.az))*100:0;
+    return `<button data-i="${i}" class="${i===S.sel?'on':''}">ด้าน ${i+1} · หัน ${f.az}° ลาด ${f.pitch}° · ทั้งปี ${rel.toFixed(0)}% · ตอนนี้ ${now.toFixed(0)}%</button>`}).join(''):'<p class="msg">ยังไม่มีหลังคา เลือกรูปทรงสำเร็จรูปหรือกด "วาดหลังคาด้านใหม่"</p>';
+  const f=S.facets[S.sel];$('fp').hidden=!f;
+  if(f){$('fAz').value=$('fAzN').value=f.az;$('fPt').value=$('fPtN').value=f.pitch;$('fAzL').textContent=f.az+'°';$('fPtL').textContent=f.pitch+'°'}
+}
+function update(){
+  const rs=riseSet(S.doy),s=sunPos(S.doy,S.tm),pk=rs.pk;
+  $('dayL').textContent=fmtD(S.doy);$('tmL').textContent=fmtT(S.tm)+' น.';
+  const az=m=>m==null?'':' · ทิศ '+Math.round(sunPos(S.doy,m).az)+'°';
+  const cards=[['ขึ้น',fmtT(rs.r)+' น.'+az(rs.r&&rs.r+1)],['ตก',fmtT(rs.s)+' น.'+az(rs.s&&rs.s-1)],['สูงสุดกลางวัน',pk.el.toFixed(0)+'° ทาง'+(pk.az>90&&pk.az<270?'ใต้':'เหนือ')+'ของศีรษะ'],['ความยาวกลางวัน',(rs.n/60).toFixed(1)+' ชม.'],['ตอนนี้ มุมเงย',s.el>0?s.el.toFixed(1)+'°':'ใต้ขอบฟ้า'],['ตอนนี้ ทิศ',s.el>0?Math.round(s.az)+'°':'-']];
+  $('stats').innerHTML=cards.map(([a,b])=>`<div class="st"><small>${a}</small><span>${b}</span></div>`).join('');
+  $('msg').textContent=`ทิศและมุมที่ได้พลังงานทั้งปีสูงสุดที่พิกัดนี้: หัน ${S.best.az}° เอียง ${S.best.t}° (เป็น 100% ในรายการด้าน) ใช้โมเดลท้องฟ้าโปร่ง ไม่รวมเมฆ`;
+  document.querySelectorAll('#dpre button').forEach(b=>b.classList.toggle('on',+b.dataset.d===S.doy));
+  drawEd();drawSky();drawXs();drawElev();drawList();drawSum();
+}
+function save(){try{localStorage.setItem('sunhouse2',JSON.stringify({lat:S.lat,lon:S.lon,tz:S.tz,facets:S.facets}))}catch(e){}}
+function syncLoc(){$('lat').value=S.lat;$('lon').value=S.lon;$('tz').value=S.tz}
+function setLoc(lat,lon,tz){if(!(lat>=-66&&lat<=66&&lon>=-180&&lon<=180&&isFinite(tz))){$('locMsg').textContent='พิกัดไม่ถูกต้อง: ละติจูดต้องอยู่ระหว่าง -66 ถึง 66 และลองจิจูดระหว่าง -180 ถึง 180';return false}
+  Object.assign(S,{lat,lon,tz});build();save();update();$('locMsg').textContent='อัปเดตพิกัดแล้ว';return true}
+const readLoc=()=>setLoc(parseFloat($('lat').value),parseFloat($('lon').value),parseFloat($('tz').value));
+['lat','lon','tz'].forEach(i=>$(i).addEventListener('change',readLoc));
+$('bGeo').onclick=()=>{if(!navigator.geolocation){$('locMsg').textContent='เบราว์เซอร์นี้ไม่รองรับการระบุตำแหน่ง ใส่พิกัดเองได้เลย';return}
+  $('locMsg').textContent='กำลังหาตำแหน่ง…';
+  navigator.geolocation.getCurrentPosition(p=>{const tz=-new Date().getTimezoneOffset()/60;syncLocVals(p.coords.latitude,p.coords.longitude,tz)},
+   e=>{$('locMsg').textContent=e.code===1?'ไม่ได้รับอนุญาตให้ใช้ตำแหน่ง อนุญาตในเบราว์เซอร์หรือใส่พิกัดเอง':'หาตำแหน่งไม่ได้ ใส่พิกัดเองได้เลย'},{timeout:10000})};
+function syncLocVals(a,o,t){a=+a.toFixed(6);o=+o.toFixed(6);if(setLoc(a,o,t)){syncLoc();$('locMsg').textContent='ใช้ตำแหน่งปัจจุบันแล้ว (เขตเวลาตามเครื่อง UTC+'+t+')'}}
+PRE.forEach(([n,fn])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{S.facets=fn();S.sel=0;S.draw=null;mode();save();update()};$('presets').appendChild(b)});
+[['21 ธ.ค.',355],['21 มี.ค.',80],['21 มิ.ย.',172],['23 ก.ย.',266]].forEach(([n,d])=>{const b=document.createElement('button');b.textContent=n;b.dataset.d=d;b.onclick=()=>{S.doy=d;$('day').value=d;update()};$('dpre').appendChild(b)});
+$('day').oninput=e=>{S.doy=+e.target.value;update()};$('tm').oninput=e=>{S.tm=+e.target.value;update()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;update()}};
+const setF=(k,v)=>{const f=S.facets[S.sel];if(f&&isFinite(v)){f[k]=Math.round(v);save();update()}};
+$('fAz').oninput=e=>setF('az',e.target.value);$('fAzN').onchange=e=>setF('az',((+e.target.value%360)+360)%360);
+$('fPt').oninput=e=>setF('pitch',e.target.value);$('fPtN').onchange=e=>setF('pitch',Math.max(0,Math.min(60,+e.target.value)));
+$('bDel').onclick=()=>{S.facets.splice(S.sel,1);S.sel=Math.max(0,S.sel-1);save();update()};
+$('bRot').onclick=()=>{const d=parseFloat($('rot').value);if(isFinite(d)){S.facets=rotate(S.facets,d);save();update()}};
+function mode(){$('bDraw').hidden=!!S.draw;$('bClose').hidden=$('bCancel').hidden=!S.draw}
+function closeDraw(){if(S.draw&&S.draw.length>=3){S.facets.push(F(S.draw,180,20));S.sel=S.facets.length-1;save()}S.draw=null;mode();update()}
+$('bDraw').onclick=()=>{S.draw=[];mode();update()};$('bClose').onclick=closeDraw;$('bCancel').onclick=()=>{S.draw=null;mode();update()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.draw){S.draw=null;mode();update()}});
+let drag=null;const ed=$('ed');
+const toM=e=>{const r=ed.getBoundingClientRect(),X=(e.clientX-r.left)*520/r.width,Y=(e.clientY-r.top)*400/r.height;return [Math.round((X-260)/30*2)/2,Math.round((200-Y)/30*2)/2]};
+ed.addEventListener('pointerdown',e=>{const t=e.target,m=toM(e);
+  if(S.draw){const d=S.draw;if(d.length>=3&&m[0]===d[0][0]&&m[1]===d[0][1]){closeDraw();return}if(!d.length||m[0]!==d[d.length-1][0]||m[1]!==d[d.length-1][1])d.push(m);update();return}
+  if(t.dataset.v!==undefined){drag=+t.dataset.v;ed.setPointerCapture(e.pointerId)}else if(t.dataset.f!==undefined){S.sel=+t.dataset.f;update()}});
+ed.addEventListener('pointermove',e=>{if(drag===null)return;S.facets[S.sel].pts[drag]=toM(e);update()});
+const endDrag=()=>{if(drag!==null){drag=null;save()}};ed.addEventListener('pointerup',endDrag);ed.addEventListener('pointercancel',endDrag);
+let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='เล่นภาพเคลื่อนไหว';return}
+  $('play').textContent='หยุด';if(S.tm<300||S.tm>1140)S.tm=300;timer=setInterval(()=>{S.tm+=6;if(S.tm>1140)S.tm=300;$('tm').value=S.tm;update()},70)};
+try{const d=JSON.parse(localStorage.getItem('sunhouse2')||'null');if(d&&Array.isArray(d.facets)){Object.assign(S,{lat:d.lat,lon:d.lon,tz:d.tz,facets:d.facets})}else S.facets=rotate(hip(),45)}catch(e){S.facets=rotate(hip(),45)}
+if(!isFinite(S.lat)||!isFinite(S.lon)){Object.assign(S,{lat:14.658529,lon:100.400018,tz:7})}
+syncLoc();build();mode();update();
+</script>
+</body>
+</html>
