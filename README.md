@@ -56,7 +56,7 @@ curl -X POST https://the-sun-pass-over-your-house.onrender.com/api/v1/analyze \
   -H "Content-Type: application/json" \
   -H "X-API-Key: YOUR_KEY" \
   -d '{
-    "latitude": 14.658529, "longitude": 100.400018,
+    "latitude": 14.5888243, "longitude": 100.451768,
     "facets": [
       {"name": "SE", "azimuth": 135, "tilt": 20, "area_m2": 15},
       {"name": "SW", "azimuth": 225, "tilt": 20, "area_m2": 15},
@@ -75,8 +75,8 @@ import requests
 URL = "https://the-sun-pass-over-your-house.onrender.com/api/v1/analyze"
 
 payload = {
-    "latitude": 14.658529,
-    "longitude": 100.400018,
+    "latitude": 14.5888243,
+    "longitude": 100.451768,
     "facets": [
         {"name": "SE", "azimuth": 135, "tilt": 20, "area_m2": 15},
         {"name": "SW", "azimuth": 225, "tilt": 20, "area_m2": 15},
@@ -110,8 +110,8 @@ const res = await fetch(URL, {
     // "X-API-Key": "YOUR_KEY", // ถ้า API เปิดใช้ API key
   },
   body: JSON.stringify({
-    latitude: 14.658529,
-    longitude: 100.400018,
+    latitude: 14.5888243,
+    longitude: 100.451768,
     facets: [
       { name: "SE", azimuth: 135, tilt: 20, area_m2: 15 },
       { name: "SW", azimuth: 225, tilt: 20, area_m2: 15 },
@@ -137,8 +137,8 @@ data.facets
 $url = "https://the-sun-pass-over-your-house.onrender.com/api/v1/analyze";
 
 $payload = [
-    "latitude" => 14.658529,
-    "longitude" => 100.400018,
+    "latitude" => 14.5888243,
+    "longitude" => 100.451768,
     "facets" => [
         ["name" => "SE", "azimuth" => 135, "tilt" => 20, "area_m2" => 15],
         ["name" => "SW", "azimuth" => 225, "tilt" => 20, "area_m2" => 15],
@@ -181,8 +181,8 @@ var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
 
 var payload = new
 {
-    latitude = 14.658529,
-    longitude = 100.400018,
+    latitude = 14.5888243,
+    longitude = 100.451768,
     facets = new[]
     {
         new { name = "SE", azimuth = 135, tilt = 20, area_m2 = 15 },
@@ -241,7 +241,7 @@ foreach (var f in doc.RootElement.GetProperty("facets").EnumerateArray())
 ได้ทิศและมุมเอียงที่ดีที่สุดของพิกัดนั้น
 
 ```bash
-curl "https://the-sun-pass-over-your-house.onrender.com/api/v1/best-orientation?latitude=14.658529&longitude=100.400018"
+curl "https://the-sun-pass-over-your-house.onrender.com/api/v1/best-orientation?latitude=14.5888243&longitude=100.451768"
 ```
 
 ### การตั้งค่า (Environment variables)
