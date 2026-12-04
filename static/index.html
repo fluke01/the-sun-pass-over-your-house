@@ -48,6 +48,7 @@ button.danger{color:var(--jun)}
 .rk{display:grid;gap:8px;margin-top:10px}.rk .r{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--sky)}.rk .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--sun);color:#14213d;display:grid;place-items:center;font-size:.85rem;font-weight:700}.rk .c{flex:1;min-width:0}.rk .t{font-size:.92rem;font-weight:600}.rk .t em{font-style:normal;font-size:.8rem;margin-left:6px}.rk .b{height:8px;background:var(--line);border-radius:4px;margin:5px 0}.rk .b i{display:block;height:100%;border-radius:4px;background:var(--sun)}.rk small{color:var(--mute);font-size:.8rem}.sumt{margin:0;font-size:.95rem}.sumt b{font-weight:700}
 .bar i{flex:1;height:12px;border-radius:6px;background:linear-gradient(90deg,rgb(27,27,58),rgb(123,45,142) 35%,rgb(232,89,12) 60%,rgb(255,183,3) 85%,rgb(255,243,176))}
 #list button{text-align:left;border-radius:10px;width:100%}
+select{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--sky);color:var(--ink);border-radius:8px;padding:5px 8px}
 </style>
 </head>
 <body>
@@ -61,7 +62,8 @@ button.danger{color:var(--jun)}
     <div class="row" style="margin-bottom:8px" id="presets"></div>
     <svg id="ed" viewBox="0 0 520 400" role="img" aria-label="ผังหลังคาที่วาดเอง"></svg>
     <p class="msg" id="edMsg"></p>
-    <div class="row" style="margin-top:8px"><button id="bDraw">วาดหลังคาด้านใหม่</button><button id="bClose" hidden>จบรูปทรง</button><button id="bCancel" hidden>ยกเลิก</button></div>
+    <div class="row" style="margin-top:8px"><button id="bDraw">วาดหลังคาด้านใหม่</button><button id="bClose" hidden>จบรูปทรง</button><button id="bCancel" hidden>ยกเลิก</button><button id="bUndo" hidden>ย้อนจุดล่าสุด</button><button id="bDelV" class="danger" hidden>ลบมุมที่เลือก</button></div>
+    <div class="row" style="margin-top:8px;align-items:center"><span class="fl" style="margin:0">ความละเอียดการวางจุด</span><select id="snap"><option value="0.5">0.5 ม.</option><option value="0.25">0.25 ม.</option><option value="0.1">0.1 ม.</option></select></div>
   </section>
   <section class="card">
     <h2>มุมมองจากเหนือหลังคา</h2>
@@ -158,10 +160,10 @@ function drawEd(){
     h+=`<polygon data-f="${i}" points="${pts}" fill="${litFill(f,s)}" stroke="${on?'#00b4d8':'var(--roof)'}" stroke-width="${on?4:1.4}" stroke-linejoin="round" style="cursor:pointer"/>`;
     if(f.pitch>0){const a=f.az*R,dx=Math.sin(a)*22,dy=-Math.cos(a)*22;h+=`<line x1="${X-dx/2}" y1="${Y-dy/2}" x2="${X+dx/2}" y2="${Y+dy/2}" stroke="#000" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" pointer-events="none"/><line x1="${X-dx/2}" y1="${Y-dy/2}" x2="${X+dx/2}" y2="${Y+dy/2}" stroke="#fff" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/><circle cx="${X+dx/2}" cy="${Y+dy/2}" r="4.5" fill="#fff" stroke="#000" stroke-opacity=".55" pointer-events="none"/>`}
     h+=`<text x="${X}" y="${Y+(f.pitch>0?28:4)}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3.5" stroke-linejoin="round" pointer-events="none">${i+1}: ${f.pitch}° · ${f.az}°</text>`});
-  const sf=S.facets[S.sel];if(sf&&!S.draw)sf.pts.forEach(([x,y],k)=>h+=`<circle data-v="${k}" cx="${px(x)}" cy="${py(y)}" r="7" fill="var(--card)" stroke="#00b4d8" stroke-width="3" style="cursor:grab"/>`);
-  if(S.draw){const d=S.draw,pp=d.map(([x,y])=>px(x)+','+py(y)).join(' ');h+=`<polyline points="${pp}" fill="none" stroke="var(--sun)" stroke-width="2.5" stroke-dasharray="5 4"/>`;d.forEach(([x,y],k)=>h+=`<circle cx="${px(x)}" cy="${py(y)}" r="${k?4:7}" fill="var(--sun)"/>`)}
-  $('ed').innerHTML=h;
-  $('edMsg').textContent=S.draw?(S.draw.length<3?'คลิกที่ผังเพื่อวางมุมของหลังคา อย่างน้อย 3 มุม':'คลิกจุดแรกอีกครั้ง หรือกด "จบรูปทรง" เพื่อปิดรูป'):'คลิกหลังคาเพื่อเลือก ลากจุดวงกลมเพื่อปรับมุม ลูกศรชี้ทิศที่น้ำไหลลง';
+  const sf=S.facets[S.sel];if(sf&&!S.draw){const n=sf.pts.length;sf.pts.forEach(([x,y],k)=>{const [x2,y2]=sf.pts[(k+1)%n],mx=px((x+x2)/2),my=py((y+y2)/2);h+=`<circle data-e="${k}" cx="${mx}" cy="${my}" r="7" fill="var(--card)" stroke="#00b4d8" stroke-width="1.5" stroke-dasharray="2 2" style="cursor:copy"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12" font-weight="700" fill="#00b4d8" pointer-events="none">+</text>`});sf.pts.forEach(([x,y],k)=>h+=`<circle data-v="${k}" cx="${px(x)}" cy="${py(y)}" r="${k===S.vsel?9:7}" fill="${k===S.vsel?'#00b4d8':'var(--card)'}" stroke="#00b4d8" stroke-width="3" style="cursor:grab"/>`)}
+  if(S.draw){const d=S.draw,c=S.cur,all=c?[...d,c]:d,pp=all.map(([x,y])=>px(x)+','+py(y)).join(' ');if(all.length>=3)h+=`<polygon points="${pp}" fill="#00b4d8" fill-opacity=".15" stroke="none" pointer-events="none"/>`;h+=`<polyline points="${pp}" fill="none" stroke="#00b4d8" stroke-width="2.5" stroke-dasharray="6 4" pointer-events="none"/>`;d.forEach(([x,y],k)=>h+=`<circle cx="${px(x)}" cy="${py(y)}" r="${k===0&&d.length>=3?10:5}" fill="${k===0?'var(--sun)':'#00b4d8'}" stroke="var(--card)" stroke-width="2" pointer-events="none"/><text x="${px(x)+9}" y="${py(y)-9}" font-size="11" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--card)" stroke-width="3" pointer-events="none">${k+1}</text>`)}
+  $('ed').innerHTML=h;$('bDelV').hidden=!(S.vsel!==null&&!S.draw&&S.facets[S.sel]);
+  $('edMsg').textContent=S.draw?(S.draw.length<3?'คลิกที่ผังเพื่อวางมุมหลังคา วางกี่มุมก็ได้ (อย่างน้อย 3 มุม) แล้วคลิกจุดแรกหรือกด "จบรูปทรง" เพื่อปิดรูป':`วางแล้ว ${S.draw.length} มุม วางเพิ่มได้ไม่จำกัด · คลิกจุดแรก (วงใหญ่สีเหลือง) หรือกด "จบรูปทรง" เมื่อครบ · Backspace ย้อนจุดล่าสุด`):'คลิกหลังคาเพื่อเลือก · ลากวงกลมที่มุมเพื่อย้าย · คลิก + กลางขอบเพื่อเพิ่มมุม · คลิกมุมแล้วกดลบเพื่อลดมุม · ลูกศรชี้ทิศที่น้ำไหลลง';
 }
 function drawSky(){
   const s=sunPos(S.doy,S.tm);let h=`<circle cx="${CX}" cy="${CY}" r="${RAD}" fill="var(--sky)" stroke="var(--line)"/>`;
@@ -251,23 +253,26 @@ function syncLocVals(a,o,t){a=+a.toFixed(6);o=+o.toFixed(6);if(setLoc(a,o,t)){sy
 PRE.forEach(([n,fn])=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{S.facets=fn();S.sel=0;S.draw=null;mode();save();update()};$('presets').appendChild(b)});
 [['21 ธ.ค.',355],['21 มี.ค.',80],['21 มิ.ย.',172],['23 ก.ย.',266]].forEach(([n,d])=>{const b=document.createElement('button');b.textContent=n;b.dataset.d=d;b.onclick=()=>{S.doy=d;$('day').value=d;update()};$('dpre').appendChild(b)});
 $('day').oninput=e=>{S.doy=+e.target.value;update()};$('tm').oninput=e=>{S.tm=+e.target.value;update()};
-$('list').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;update()}};
+$('list').onclick=e=>{const b=e.target.closest('button');if(b){S.sel=+b.dataset.i;S.vsel=null;update()}};
 const setF=(k,v)=>{const f=S.facets[S.sel];if(f&&isFinite(v)){f[k]=Math.round(v);save();update()}};
 $('fAz').oninput=e=>setF('az',e.target.value);$('fAzN').onchange=e=>setF('az',((+e.target.value%360)+360)%360);
 $('fPt').oninput=e=>setF('pitch',e.target.value);$('fPtN').onchange=e=>setF('pitch',Math.max(0,Math.min(60,+e.target.value)));
-$('bDel').onclick=()=>{S.facets.splice(S.sel,1);S.sel=Math.max(0,S.sel-1);save();update()};
+$('bDel').onclick=()=>{S.facets.splice(S.sel,1);S.sel=Math.max(0,S.sel-1);S.vsel=null;save();update()};
 $('bRot').onclick=()=>{const d=parseFloat($('rot').value);if(isFinite(d)){S.facets=rotate(S.facets,d);save();update()}};
-function mode(){$('bDraw').hidden=!!S.draw;$('bClose').hidden=$('bCancel').hidden=!S.draw}
-function closeDraw(){if(S.draw&&S.draw.length>=3){S.facets.push(F(S.draw,180,20));S.sel=S.facets.length-1;save()}S.draw=null;mode();update()}
+function mode(){$('bDraw').hidden=!!S.draw;$('bClose').hidden=$('bCancel').hidden=$('bUndo').hidden=!S.draw}
+function closeDraw(){if(S.draw&&S.draw.length<3){$('edMsg').textContent='ต้องวางอย่างน้อย 3 มุมก่อนจึงจะปิดรูปได้';return}if(S.draw){S.facets.push(F(S.draw,180,20));S.sel=S.facets.length-1;S.vsel=null;save()}S.draw=null;S.cur=null;mode();update()}
 $('bDraw').onclick=()=>{S.draw=[];mode();update()};$('bClose').onclick=closeDraw;$('bCancel').onclick=()=>{S.draw=null;mode();update()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.draw){S.draw=null;mode();update()}});
+document.addEventListener('keydown',e=>{const tg=e.target.tagName;if(tg==='INPUT'||tg==='SELECT')return;if(e.key==='Escape'&&S.draw){S.draw=null;S.cur=null;mode();update()}else if(e.key==='Enter'&&S.draw)closeDraw();else if(e.key==='Backspace'&&S.draw){e.preventDefault();S.draw.pop();update()}else if((e.key==='Delete'||e.key==='Backspace')&&!S.draw){e.preventDefault();delVertex()}});
+S.vsel=null;S.cur=null;S.snap=0.5;
+function delVertex(){const f=S.facets[S.sel];if(!f||S.vsel===null)return;if(f.pts.length<=3){$('edMsg').textContent='หลังคาหนึ่งด้านต้องมีอย่างน้อย 3 มุม';return}f.pts.splice(S.vsel,1);S.vsel=null;save();update()}
+$('bDelV').onclick=delVertex;$('bUndo').onclick=()=>{if(S.draw){S.draw.pop();update()}};$('snap').onchange=e=>{S.snap=+e.target.value};
 let drag=null;const ed=$('ed');
-const toM=e=>{const r=ed.getBoundingClientRect(),X=(e.clientX-r.left)*520/r.width,Y=(e.clientY-r.top)*400/r.height;return [Math.round((X-260)/30*2)/2,Math.round((200-Y)/30*2)/2]};
+const toM=e=>{const r=ed.getBoundingClientRect(),X=(e.clientX-r.left)*520/r.width,Y=(e.clientY-r.top)*400/r.height;const g=S.snap,sn=v=>+(Math.round(v/g)*g).toFixed(2);return [sn((X-260)/30),sn((200-Y)/30)]};
 ed.addEventListener('pointerdown',e=>{const t=e.target,m=toM(e);
-  if(S.draw){const d=S.draw;if(d.length>=3&&m[0]===d[0][0]&&m[1]===d[0][1]){closeDraw();return}if(!d.length||m[0]!==d[d.length-1][0]||m[1]!==d[d.length-1][1])d.push(m);update();return}
-  if(t.dataset.v!==undefined){drag=+t.dataset.v;ed.setPointerCapture(e.pointerId)}else if(t.dataset.f!==undefined){S.sel=+t.dataset.f;update()}});
-ed.addEventListener('pointermove',e=>{if(drag===null)return;S.facets[S.sel].pts[drag]=toM(e);update()});
-const endDrag=()=>{if(drag!==null){drag=null;save()}};ed.addEventListener('pointerup',endDrag);ed.addEventListener('pointercancel',endDrag);
+  if(S.draw){const d=S.draw;if(d.length>=3&&Math.hypot(m[0]-d[0][0],m[1]-d[0][1])<=Math.max(S.snap,0.4)){closeDraw();return}if(!d.length||m[0]!==d[d.length-1][0]||m[1]!==d[d.length-1][1])d.push(m);update();return}
+  if(t.dataset.v!==undefined){drag=+t.dataset.v;S.vsel=drag;ed.setPointerCapture(e.pointerId);update()}else if(t.dataset.e!==undefined){const k=+t.dataset.e,pts=S.facets[S.sel].pts,a=pts[k],b=pts[(k+1)%pts.length];pts.splice(k+1,0,[+((a[0]+b[0])/2).toFixed(2),+((a[1]+b[1])/2).toFixed(2)]);drag=S.vsel=k+1;ed.setPointerCapture(e.pointerId);save();update()}else if(t.dataset.f!==undefined){S.sel=+t.dataset.f;S.vsel=null;update()}else{S.vsel=null;update()}});
+ed.addEventListener('pointermove',e=>{if(S.draw){S.cur=toM(e);update();return}if(drag===null)return;S.facets[S.sel].pts[drag]=toM(e);update()});
+const endDrag=()=>{if(drag!==null){drag=null;save()}};ed.addEventListener('pointerleave',()=>{if(S.draw){S.cur=null;update()}});ed.addEventListener('pointerup',endDrag);ed.addEventListener('pointercancel',endDrag);
 let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='เล่นภาพเคลื่อนไหว';return}
   $('play').textContent='หยุด';if(S.tm<300||S.tm>1140)S.tm=300;timer=setInterval(()=>{S.tm+=6;if(S.tm>1140)S.tm=300;$('tm').value=S.tm;update()},70)};
 try{const d=JSON.parse(localStorage.getItem('sunhouse2')||'null');if(d&&Array.isArray(d.facets)){Object.assign(S,{lat:d.lat,lon:d.lon,tz:d.tz,facets:d.facets})}else S.facets=rotate(hip(),45)}catch(e){S.facets=rotate(hip(),45)}
