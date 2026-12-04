@@ -108,7 +108,7 @@ button.danger{color:var(--jun)}
 </main>
 <script>
 const R=Math.PI/180,CX=260,CY=260,RAD=222,$=id=>document.getElementById(id);
-const S={lat:14.658529,lon:100.400018,tz:7,doy:355,tm:540,facets:[],sel:0,draw:null,smp:[],stat:{},best:{v:1,az:180,t:15}};
+const S={lat:14.6210059,lon:100.1849264,tz:7,doy:355,tm:540,facets:[],sel:0,draw:null,smp:[],stat:{},best:{v:1,az:180,t:15}};
 const F=(pts,az,pitch)=>({pts,az,pitch});
 function rotate(fs,d){const c=Math.cos(d*R),s=Math.sin(d*R);return fs.map(f=>({pts:f.pts.map(([x,y])=>[+(x*c+y*s).toFixed(2),+(-x*s+y*c).toFixed(2)]),az:(f.az+d+360)%360,pitch:f.pitch}))}
 const hip=()=>[F([[-4,-4],[4,-4],[0,0]],180,20),F([[4,-4],[4,4],[0,0]],90,20),F([[4,4],[-4,4],[0,0]],0,20),F([[-4,4],[-4,-4],[0,0]],270,20)];
