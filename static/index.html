@@ -276,7 +276,7 @@ const endDrag=()=>{if(drag!==null){drag=null;save()}};ed.addEventListener('point
 let timer=null;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=null;$('play').textContent='เล่นภาพเคลื่อนไหว';return}
   $('play').textContent='หยุด';if(S.tm<300||S.tm>1140)S.tm=300;timer=setInterval(()=>{S.tm+=6;if(S.tm>1140)S.tm=300;$('tm').value=S.tm;update()},70)};
 try{const d=JSON.parse(localStorage.getItem('sunhouse2')||'null');if(d&&Array.isArray(d.facets)){Object.assign(S,{lat:d.lat,lon:d.lon,tz:d.tz,facets:d.facets})}else S.facets=rotate(hip(),45)}catch(e){S.facets=rotate(hip(),45)}
-if(!isFinite(S.lat)||!isFinite(S.lon)){Object.assign(S,{lat:14.658529,lon:100.400018,tz:7})}
+if(!isFinite(S.lat)||!isFinite(S.lon)){Object.assign(S,{lat:14.5888243,lon:100.451768,tz:7})}
 syncLoc();build();mode();update();
 </script>
 </body>
